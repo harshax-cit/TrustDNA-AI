@@ -9,38 +9,209 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppTrustScoreRouteImport } from './routes/_app.trust-score'
+import { Route as AppTimelineRouteImport } from './routes/_app.timeline'
+import { Route as AppThreatsRouteImport } from './routes/_app.threats'
+import { Route as AppSettingsRouteImport } from './routes/_app.settings'
+import { Route as AppReportsRouteImport } from './routes/_app.reports'
+import { Route as AppProfilesRouteImport } from './routes/_app.profiles'
+import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
+import { Route as AppArchitectureRouteImport } from './routes/_app.architecture'
+import { Route as AppAnalyticsRouteImport } from './routes/_app.analytics'
+import { Route as AppAlertsRouteImport } from './routes/_app.alerts'
+import { Route as AppProfilesIdRouteImport } from './routes/_app.profiles.$id'
 
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppTrustScoreRoute = AppTrustScoreRouteImport.update({
+  id: '/trust-score',
+  path: '/trust-score',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTimelineRoute = AppTimelineRouteImport.update({
+  id: '/timeline',
+  path: '/timeline',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppThreatsRoute = AppThreatsRouteImport.update({
+  id: '/threats',
+  path: '/threats',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReportsRoute = AppReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfilesRoute = AppProfilesRouteImport.update({
+  id: '/profiles',
+  path: '/profiles',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppArchitectureRoute = AppArchitectureRouteImport.update({
+  id: '/architecture',
+  path: '/architecture',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAnalyticsRoute = AppAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAlertsRoute = AppAlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfilesIdRoute = AppProfilesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppProfilesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/alerts': typeof AppAlertsRoute
+  '/analytics': typeof AppAnalyticsRoute
+  '/architecture': typeof AppArchitectureRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/profiles': typeof AppProfilesRouteWithChildren
+  '/reports': typeof AppReportsRoute
+  '/settings': typeof AppSettingsRoute
+  '/threats': typeof AppThreatsRoute
+  '/timeline': typeof AppTimelineRoute
+  '/trust-score': typeof AppTrustScoreRoute
+  '/profiles/$id': typeof AppProfilesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/alerts': typeof AppAlertsRoute
+  '/analytics': typeof AppAnalyticsRoute
+  '/architecture': typeof AppArchitectureRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/profiles': typeof AppProfilesRouteWithChildren
+  '/reports': typeof AppReportsRoute
+  '/settings': typeof AppSettingsRoute
+  '/threats': typeof AppThreatsRoute
+  '/timeline': typeof AppTimelineRoute
+  '/trust-score': typeof AppTrustScoreRoute
+  '/profiles/$id': typeof AppProfilesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_app/alerts': typeof AppAlertsRoute
+  '/_app/analytics': typeof AppAnalyticsRoute
+  '/_app/architecture': typeof AppArchitectureRoute
+  '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/profiles': typeof AppProfilesRouteWithChildren
+  '/_app/reports': typeof AppReportsRoute
+  '/_app/settings': typeof AppSettingsRoute
+  '/_app/threats': typeof AppThreatsRoute
+  '/_app/timeline': typeof AppTimelineRoute
+  '/_app/trust-score': typeof AppTrustScoreRoute
+  '/_app/profiles/$id': typeof AppProfilesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/alerts'
+    | '/analytics'
+    | '/architecture'
+    | '/dashboard'
+    | '/profiles'
+    | '/reports'
+    | '/settings'
+    | '/threats'
+    | '/timeline'
+    | '/trust-score'
+    | '/profiles/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/alerts'
+    | '/analytics'
+    | '/architecture'
+    | '/dashboard'
+    | '/profiles'
+    | '/reports'
+    | '/settings'
+    | '/threats'
+    | '/timeline'
+    | '/trust-score'
+    | '/profiles/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/login'
+    | '/_app/alerts'
+    | '/_app/analytics'
+    | '/_app/architecture'
+    | '/_app/dashboard'
+    | '/_app/profiles'
+    | '/_app/reports'
+    | '/_app/settings'
+    | '/_app/threats'
+    | '/_app/timeline'
+    | '/_app/trust-score'
+    | '/_app/profiles/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +219,131 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/trust-score': {
+      id: '/_app/trust-score'
+      path: '/trust-score'
+      fullPath: '/trust-score'
+      preLoaderRoute: typeof AppTrustScoreRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/timeline': {
+      id: '/_app/timeline'
+      path: '/timeline'
+      fullPath: '/timeline'
+      preLoaderRoute: typeof AppTimelineRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/threats': {
+      id: '/_app/threats'
+      path: '/threats'
+      fullPath: '/threats'
+      preLoaderRoute: typeof AppThreatsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings': {
+      id: '/_app/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/reports': {
+      id: '/_app/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AppReportsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/profiles': {
+      id: '/_app/profiles'
+      path: '/profiles'
+      fullPath: '/profiles'
+      preLoaderRoute: typeof AppProfilesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/architecture': {
+      id: '/_app/architecture'
+      path: '/architecture'
+      fullPath: '/architecture'
+      preLoaderRoute: typeof AppArchitectureRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/analytics': {
+      id: '/_app/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AppAnalyticsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/alerts': {
+      id: '/_app/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AppAlertsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/profiles/$id': {
+      id: '/_app/profiles/$id'
+      path: '/$id'
+      fullPath: '/profiles/$id'
+      preLoaderRoute: typeof AppProfilesIdRouteImport
+      parentRoute: typeof AppProfilesRoute
+    }
   }
 }
 
+interface AppProfilesRouteChildren {
+  AppProfilesIdRoute: typeof AppProfilesIdRoute
+}
+
+const AppProfilesRouteChildren: AppProfilesRouteChildren = {
+  AppProfilesIdRoute: AppProfilesIdRoute,
+}
+
+const AppProfilesRouteWithChildren = AppProfilesRoute._addFileChildren(
+  AppProfilesRouteChildren,
+)
+
+interface AppRouteChildren {
+  AppAlertsRoute: typeof AppAlertsRoute
+  AppAnalyticsRoute: typeof AppAnalyticsRoute
+  AppArchitectureRoute: typeof AppArchitectureRoute
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppProfilesRoute: typeof AppProfilesRouteWithChildren
+  AppReportsRoute: typeof AppReportsRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppThreatsRoute: typeof AppThreatsRoute
+  AppTimelineRoute: typeof AppTimelineRoute
+  AppTrustScoreRoute: typeof AppTrustScoreRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAlertsRoute: AppAlertsRoute,
+  AppAnalyticsRoute: AppAnalyticsRoute,
+  AppArchitectureRoute: AppArchitectureRoute,
+  AppDashboardRoute: AppDashboardRoute,
+  AppProfilesRoute: AppProfilesRouteWithChildren,
+  AppReportsRoute: AppReportsRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppThreatsRoute: AppThreatsRoute,
+  AppTimelineRoute: AppTimelineRoute,
+  AppTrustScoreRoute: AppTrustScoreRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
